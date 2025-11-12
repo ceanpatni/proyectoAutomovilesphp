@@ -1,0 +1,156 @@
+openapi: 3.0.1
+info:
+  title: API Proyecto Automoviles - v1
+  version: "1.0.0"
+servers:
+  - url: http://localhost/api/v1
+paths:
+  /marcas:
+    get:
+      summary: Lista marcas
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Crear marca
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarcaInput'
+      responses:
+        '201':
+          description: Created
+  /marcas/{id}:
+    get:
+      summary: Obtener marca
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: OK }
+    put:
+      summary: Actualizar marca
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarcaInput'
+      responses:
+        '200': { description: OK }
+    delete:
+      summary: Eliminar marca
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+
+  /personas:
+    get:
+      summary: Lista personas
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Crear persona
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonaInput'
+      responses:
+        '201': { description: Created }
+  /personas/{id}/vehiculos:
+    get:
+      summary: Vehículos de persona
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: OK }
+
+  /vehiculos:
+    get:
+      summary: Lista vehiculos
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Crear vehiculo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehiculoInput'
+      responses:
+        '201': { description: Created }
+  /vehiculos/{id}/propietarios:
+    post:
+      summary: Añadir propietarios a vehículo
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                propietarios:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        '200': { description: OK }
+
+components:
+  schemas:
+    MarcaInput:
+      type: object
+      required: [nombre_marca, pais]
+      properties:
+        nombre_marca:
+          type: string
+        pais:
+          type: string
+    PersonaInput:
+      type: object
+      required: [nombre, cedula]
+      properties:
+        nombre:
+          type: string
+        cedula:
+          type: string
+    VehiculoInput:
+      type: object
+      required: [modelo, marca_id, numero_puertas]
+      properties:
+        modelo:
+          type: string
+        marca_id:
+          type: integer
+        numero_puertas:
+          type: integer
+        color:
+          type: string
+        propietarios:
+          type: array
+          items:
+            type: integer

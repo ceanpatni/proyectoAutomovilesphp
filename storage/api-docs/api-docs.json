@@ -1,0 +1,643 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Proyecto Automóviles",
+        "description": "Documentación completa de la API REST del Proyecto Automóviles. Contiene los endpoints CRUD de Marcas, Personas y Vehículos.",
+        "contact": {
+            "name": "Equipo de Desarrollo",
+            "email": "soporte@miempresa.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000/api/v1",
+            "description": "Servidor local de desarrollo"
+        }
+    ],
+    "paths": {
+        "/api/v1/marcas": {
+            "get": {
+                "tags": [
+                    "MarcaVehiculo"
+                ],
+                "summary": "Listar todas las marcas",
+                "operationId": "16c655a203e7085c0652e0181813be4e",
+                "responses": {
+                    "200": {
+                        "description": "Lista de marcas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/MarcaVehiculo"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "MarcaVehiculo"
+                ],
+                "summary": "Crear una nueva marca",
+                "operationId": "6aaa993d3b01116bb2cd2184b7b4be04",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MarcaVehiculo"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Marca creada exitosamente"
+                    }
+                }
+            }
+        },
+        "/api/v1/marcas/{id}": {
+            "get": {
+                "tags": [
+                    "MarcaVehiculo"
+                ],
+                "summary": "Obtener una marca por su ID",
+                "operationId": "09ab4631356a4a83cc0f835e67a71bee",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Marca encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MarcaVehiculo"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Marca no encontrada"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "MarcaVehiculo"
+                ],
+                "summary": "Actualizar una marca existente",
+                "operationId": "6a2964b858e37b28fc9c036bb462979b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MarcaVehiculo"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Marca actualizada exitosamente"
+                    },
+                    "404": {
+                        "description": "Marca no encontrada"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "MarcaVehiculo"
+                ],
+                "summary": "Eliminar una marca",
+                "operationId": "d9f9e7aee258325b19ed5134f08dd9da",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Marca eliminada exitosamente"
+                    },
+                    "404": {
+                        "description": "Marca no encontrada"
+                    }
+                }
+            }
+        },
+        "/api/v1/personas": {
+            "get": {
+                "tags": [
+                    "Persona"
+                ],
+                "summary": "Listar todas las personas",
+                "operationId": "f649b099a618daf89cfe68923eb28d17",
+                "responses": {
+                    "200": {
+                        "description": "Lista de personas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Persona"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Persona"
+                ],
+                "summary": "Crear una nueva persona",
+                "operationId": "88722b3b8aa1f2332f575de87f26175a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Persona"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Persona creada exitosamente"
+                    },
+                    "400": {
+                        "description": "Datos inválidos"
+                    }
+                }
+            }
+        },
+        "/api/v1/personas/{id}": {
+            "get": {
+                "tags": [
+                    "Persona"
+                ],
+                "summary": "Obtener una persona por su ID",
+                "operationId": "e88e7be1ad3b1d59102e816f7c0b9280",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la persona",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Persona encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Persona"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Persona no encontrada"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Persona"
+                ],
+                "summary": "Actualizar una persona existente",
+                "operationId": "dbf29cd805d519caf7d5bfe88e9f62c2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Persona"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Persona actualizada exitosamente"
+                    },
+                    "404": {
+                        "description": "Persona no encontrada"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Persona"
+                ],
+                "summary": "Eliminar una persona",
+                "operationId": "6fc957aa78bff3b00d3ee46cce4b8d6c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la persona a eliminar",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Persona eliminada exitosamente"
+                    },
+                    "404": {
+                        "description": "Persona no encontrada"
+                    }
+                }
+            }
+        },
+        "/api/v1/vehiculos": {
+            "get": {
+                "tags": [
+                    "Vehiculo"
+                ],
+                "summary": "Listar todos los vehículos",
+                "operationId": "fcaca8b62cc626cfcf9d735b6c1aaa59",
+                "responses": {
+                    "200": {
+                        "description": "Lista de vehículos con sus relaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Vehiculo"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Vehiculo"
+                ],
+                "summary": "Crear un nuevo vehículo",
+                "operationId": "7f7ed26e315954dafe48c47a04291190",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Vehiculo"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Vehículo creado exitosamente"
+                    },
+                    "400": {
+                        "description": "Datos inválidos"
+                    }
+                }
+            }
+        },
+        "/api/v1/vehiculos/{id}": {
+            "get": {
+                "tags": [
+                    "Vehiculo"
+                ],
+                "summary": "Obtener un vehículo por su ID",
+                "operationId": "06739349e915ef29db1dfd6f7c529723",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del vehículo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Vehículo encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Vehiculo"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Vehículo no encontrado"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Vehiculo"
+                ],
+                "summary": "Actualizar un vehículo existente",
+                "operationId": "1ca2fd9850d47de75eeddfc10de56a92",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Vehiculo"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Vehículo actualizado exitosamente"
+                    },
+                    "404": {
+                        "description": "Vehículo no encontrado"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Vehiculo"
+                ],
+                "summary": "Eliminar un vehículo",
+                "operationId": "8fbef215008eee0ca380bca486e5e532",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Vehículo eliminado exitosamente"
+                    },
+                    "404": {
+                        "description": "Vehículo no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/v1/vehiculos/{id}/asignar-propietarios": {
+            "post": {
+                "tags": [
+                    "Vehiculo"
+                ],
+                "summary": "Asignar propietarios a un vehículo",
+                "operationId": "73a7fe7220d335bc79710a0ca491160f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "propietarios": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "example": 1
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Propietarios asignados correctamente"
+                    },
+                    "404": {
+                        "description": "Vehículo no encontrado"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "MarcaVehiculo": {
+                "title": "MarcaVehiculo",
+                "description": "Entidad que representa una marca de vehículo",
+                "required": [
+                    "nombre_marca",
+                    "pais"
+                ],
+                "properties": {
+                    "id": {
+                        "description": "ID de la marca",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "nombre_marca": {
+                        "description": "Nombre de la marca",
+                        "type": "string",
+                        "example": "Toyota"
+                    },
+                    "pais": {
+                        "description": "País de origen de la marca",
+                        "type": "string",
+                        "example": "Japón"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-11-11T12:00:00Z"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-11-11T12:00:00Z"
+                    }
+                },
+                "type": "object"
+            },
+            "Persona": {
+                "title": "Persona",
+                "description": "Entidad que representa una persona o propietario de vehículos",
+                "required": [
+                    "nombre",
+                    "cedula"
+                ],
+                "properties": {
+                    "id": {
+                        "description": "ID de la persona",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "nombre": {
+                        "description": "Nombre completo de la persona",
+                        "type": "string",
+                        "example": "Carlos Pérez"
+                    },
+                    "cedula": {
+                        "description": "Cédula única de la persona",
+                        "type": "string",
+                        "example": "1234567890"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-11-11T12:00:00Z"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-11-11T12:00:00Z"
+                    }
+                },
+                "type": "object"
+            },
+            "Vehiculo": {
+                "title": "Vehiculo",
+                "description": "Entidad que representa un vehículo",
+                "required": [
+                    "modelo",
+                    "marca_id",
+                    "numero_puertas",
+                    "color"
+                ],
+                "properties": {
+                    "id": {
+                        "description": "ID del vehículo",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "modelo": {
+                        "description": "Modelo del vehículo",
+                        "type": "string",
+                        "example": "Corolla"
+                    },
+                    "marca_id": {
+                        "description": "ID de la marca asociada",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "numero_puertas": {
+                        "description": "Número de puertas del vehículo",
+                        "type": "integer",
+                        "example": 4
+                    },
+                    "color": {
+                        "description": "Color del vehículo",
+                        "type": "string",
+                        "example": "Rojo"
+                    },
+                    "marca": {
+                        "$ref": "#/components/schemas/MarcaVehiculo"
+                    },
+                    "propietarios": {
+                        "description": "Lista de propietarios del vehículo",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Persona"
+                        }
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-11-11T12:00:00Z"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-11-11T12:00:00Z"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "MarcaVehiculo",
+            "description": "Operaciones sobre marcas de vehículos"
+        },
+        {
+            "name": "Persona",
+            "description": "Operaciones sobre personas"
+        },
+        {
+            "name": "Vehiculo",
+            "description": "Operaciones sobre vehículos"
+        }
+    ]
+}
